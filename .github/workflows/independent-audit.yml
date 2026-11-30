@@ -1,0 +1,20 @@
+name: Independent pronunciation candidate audit
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acquire external audit tools and fixed-version reference
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak
+          mkdir -p build/audit
+          curl --fail --location --retry 3 -o build/mfa.dict https://github.com/MontrealCorpusTools/mfa-models/releases/download/dictionary-vietnamese_mfa-v3.0.0/vietnamese_mfa.dict
+      - run: python3 tools/independent_audit.py --mfa build/mfa.dict
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pronunciation-audit-not-approved
+          path: build/audit/

@@ -81,3 +81,7 @@ Xem [LINGUISTIC-REVIEW.md](LINGUISTIC-REVIEW.md) để sử dụng `inspectLingu
 ## Hợp đồng tương thích dài hạn
 
 [LTS.md](LTS.md) quy định khóa nguồn, điều kiện nghiệm thu và API `encodeDefault(cqn)` tra ngược theo registry. Không thay thế codec gốc; dùng `pack/unpack` để bảo toàn mọi mã. Kiểm định kỹ thuật không đồng nghĩa với chứng nhận ngữ âm.
+
+## Portable SDK và kiểm định độc lập
+
+[Xem API portable trên sáu SDK](SDK-PARITY.md), [kiểm định ngữ âm độc lập](INDEPENDENT-AUDIT.md) và [trạng thái quyền phân phối](RIGHTS-REVIEW.md). Các cách đọc máy sinh chưa được thẩm định không được đưa vào registry v1.
