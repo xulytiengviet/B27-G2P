@@ -1,0 +1,47 @@
+const el = id => document.getElementById(id);
+const examples = {
+  Rust: 'let phone = b27_g2p::phoneme("toiy");',
+  C: '#include "b27.h"\n// Liên kết c/b27.c\nconst char *phone = b27_phoneme("toiy", 4);',
+  'C++': '#include "b27.hpp"\nauto phone = b27::phoneme("toiy");',
+  JavaScript: "import { phoneme } from './js/b27.mjs';\nconsole.log(phoneme('toiy'));",
+  Go: 'import b27 "github.com/xulytiengviet/B27-G2P"\n// Trong một hàm\nphone, ok := b27.Phoneme("toiy")',
+  Python: 'import sys\nsys.path.insert(0, "python")\nfrom b27_g2p import phoneme\nprint(phoneme("toiy"))'
+};
+el('lang').onchange = () => { el('example').textContent = examples[el('lang').value]; };
+el('lang').onchange();
+async function read(file) {
+  const response = await fetch('./data/' + file);
+  if (!response.ok) throw Error(file);
+  return response.text();
+}
+try {
+  const [table, inferred, report] = await Promise.all(['phones.tsv', 'inferred.txt', 'coverage.json'].map(read));
+  const phones = new Map(table.trimEnd().split('\n').map(row => row.split('\t')));
+  const rules = new Set(inferred.trimEnd().split('\n'));
+  const c = JSON.parse(report);
+  const n = v => v.toLocaleString('vi-VN');
+  el('coverage').textContent = `${n(c.dictionary)} mã từ từ điển SEA và ${n(c.inferred)} mã suy ra theo vần trên ${n(c.structural)} tổ hợp. Còn ${n(c.missing)} tổ hợp chưa có cách đọc. Khi giải mã về Quốc ngữ mặc định rồi mã hóa lại, ${n(c.canonical_roundtrip)} mã trở lại đúng giá trị ban đầu.`;
+  function render() {
+    const box = el('results');
+    box.replaceChildren();
+    const input = el('codes').value.trim();
+    if (!input) { box.textContent = 'Nhập ít nhất một mã để tra.'; return; }
+    for (const token of input.split(/\s+/)) {
+      const code = /^[a-z]+$/i.test(token) ? token.toLowerCase() : '';
+      const card = document.createElement('span');
+      card.className = 'token';
+      const phone = phones.get(code);
+      card.dataset.source = phone ? (rules.has(code) ? 'rule' : 'dictionary') : 'unknown';
+      for (const [tag, value] of [['small', token], ['b', phone || '—'], ['i', phone ? (rules.has(code) ? 'Suy ra theo vần' : 'Từ điển SEA') : 'Chưa có cách đọc']]) {
+        const node = document.createElement(tag);
+        node.textContent = value;
+        card.append(node);
+      }
+      box.append(card);
+    }
+  }
+  el('codes').oninput = render;
+  render();
+} catch {
+  el('results').textContent = el('coverage').textContent = 'Chưa tải được dữ liệu. Hãy tải lại trang.';
+}

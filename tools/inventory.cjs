@@ -15,6 +15,6 @@ const onsets = new Set(['', ...rows('INITIAL_PAIRS').map(r => r[1])]);
 const words = new Set();
 for (const onset of onsets) for (const rime of rimes) words.add(onset + rime);
 for (const word of [...words].sort()) {
-  const {selected, candidates, critical} = codec.inspectWord(word);
-  console.log(JSON.stringify([word, selected, candidates, critical]));
+  const {selected, candidates, critical, initial, codeVowel} = codec.inspectWord(word);
+  console.log(JSON.stringify([word, selected, candidates, critical, initial, codeVowel, codec.fromCqn(selected).cvss]));
 }

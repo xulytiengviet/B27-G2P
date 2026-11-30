@@ -8,3 +8,7 @@ The original SEA-G2P dictionary and runtime are not bundled.
 CVNSS4.0 was developed by Trần Tư Bình and Kiều Trường Lâm.
 tools/vendor/converter.cjs is the supplied 5.0.0-audit-safe reference file,
 preserved verbatim for reproduction. It retains its original notices.
+
+Original SDK and documentation: Long Ngo, MIT (LICENSE).
+The SEA-derived tables retain the Apache-2.0 notice and license
+(licenses/Apache-2.0.txt). The converter retains its original terms.

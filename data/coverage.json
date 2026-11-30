@@ -1,0 +1,10 @@
+{
+  "structural": 19440,
+  "dictionary": 16623,
+  "inferred": 255,
+  "missing": 2562,
+  "canonical_roundtrip": 19222,
+  "held_out": 1702,
+  "predicted": 1550,
+  "exact": 1541
+}

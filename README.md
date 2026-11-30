@@ -1,4 +1,6 @@
-# B27-G2P 0.1.0
+# B27-G2P 0.2.0
+
+[Tài liệu và tra cứu trực tuyến](https://xulytiengviet.github.io/B27-G2P/) · Long Ngo phát triển · SDK MIT.
 
 Biên dịch mã âm tiết CVNSS4.0 trực tiếp thành chuỗi âm vị theo quy ước SEA-G2P. Sáu giao diện dùng cùng bảng dữ liệu. Bản phát hành chạy ngoại tuyến và các SDK chỉ dùng thư viện chuẩn.
 
@@ -24,9 +26,9 @@ C/C++ trả con trỏ/view UTF-8 bất biến, tồn tại suốt tiến trình.
 
 ## Phạm vi âm vị
 
-Bản 0.1.0 có **16.623 mã tra được trong 19.440 tổ hợp cấu trúc** do bản codec này sinh ra. Mẫu số bao gồm cả tổ hợp không phải từ tiếng Việt thông dụng. Đây là số mục từ, không phải tỉ lệ chính xác phát âm. Các ký hiệu như `ɜ`, `2`, `6` và dấu trọng âm trong đầu ra được giữ nguyên theo từ điển SEA. Mô hình ASR/TTS cần dùng cùng bảng ký hiệu hoặc ánh xạ sang vocabulary riêng.
+Bản 0.2.0 có **16.878 cách đọc / 19.440 mã cấu trúc** (86,82%), gồm 16.623 mục từ điển và 255 cách đọc suy ra theo vần. Còn 2.562 tổ hợp chưa có cách đọc. Trong phép thử CVNSS4.0 → Quốc ngữ mặc định → CVNSS4.0, 19.222 mã trở lại chính nó. Các số đếm dùng tập mã do bản codec này sinh ra. Mẫu số bao gồm cả tổ hợp không phải từ tiếng Việt thông dụng. Đây là số mục từ, không phải tỉ lệ chính xác phát âm. Các ký hiệu như `ɜ`, `2`, `6` và dấu trọng âm trong đầu ra được giữ nguyên theo từ điển SEA. Mô hình ASR/TTS cần dùng cùng bảng ký hiệu hoặc ánh xạ sang vocabulary riêng.
 
-Khi xây dựng bảng, công cụ lấy cách đọc mặc định của codec cho từng mã rồi chọn trường tiếng Việt trong từ điển. Mục thiếu cách đọc, cách đọc gồm nhiều token hoặc có thẻ ngôn ngữ bị loại. Khi chạy, các SDK chỉ so khớp mã CVNSS4.0 với bảng âm vị. 56 nhóm vần mơ hồ của codec có chính sách chọn tường minh, gồm 5 va chạm ngắn ed/es/od/of/os. Tệp `data/ambiguity.jsonl` ghi từng mã còn nhiều ứng viên sau khi ghép âm đầu, dưới dạng [mã, dạng mặc định, cờ va chạm nghiêm trọng, bảng ứng viên → âm vị nguồn hoặc null]. Có thể dùng tệp này khi xây dựng bộ chọn theo ngữ cảnh. Bản hiện tại dùng cách đọc mặc định cho mọi ngữ cảnh.
+Khi xây dựng bảng, công cụ lấy cách đọc mặc định của codec cho từng mã rồi chọn trường tiếng Việt trong từ điển. Với mã thiếu, trình sinh thử ghép âm đầu với vần có cùng mã và thanh, cần ít nhất ba mục từ điển đồng thuận và đạt 80% phiếu. Các âm đầu đặc biệt q và j được loại khỏi bước suy ra. Danh sách kết quả suy ra ở `data/inferred.txt`. Trên 1.702 mã từ điển giữ lại để thử, quy tắc dự đoán 1.550 mã, khớp nguyên chuỗi 1.541 mã. Tập này cùng nguồn SEA, chưa kiểm định phương ngữ. Khi chạy, các SDK chỉ so khớp mã CVNSS4.0 với bảng âm vị. 56 nhóm vần mơ hồ của codec có chính sách chọn tường minh, gồm 5 va chạm ngắn ed/es/od/of/os. Tệp `data/ambiguity.jsonl` ghi từng mã còn nhiều ứng viên sau khi ghép âm đầu, dưới dạng [mã, dạng mặc định, cờ va chạm nghiêm trọng, bảng ứng viên → âm vị nguồn hoặc null]. Có thể dùng tệp này khi xây dựng bộ chọn theo ngữ cảnh. Bản hiện tại dùng cách đọc mặc định cho mọi ngữ cảnh.
 
 ## Tái tạo và kiểm tra
 
@@ -49,4 +51,4 @@ c++ -std=c++17 tests/conformance.cpp b27.o -o verify-native
 
 Để cập nhật từ điển, sửa phiên bản và digest sau khi xem thay đổi nguồn, chạy trình sinh, duyệt diff bảng âm vị và hồ sơ va chạm, rồi chạy bộ kiểm thử. Các vector cố định trong `tests/golden.tsv` theo dõi các thanh, câu ví dụ và va chạm. CI có ma trận Linux, Windows, macOS và job tái tạo dữ liệu. Kiểm thử đối chiếu SDK xác nhận tính nhất quán phần mềm. Độ chính xác theo phương ngữ và trên bản ghi âm thực tế cần đánh giá bằng bộ ngữ liệu độc lập.
 
-Nguồn tham chiếu và ghi công tại [NOTICE](NOTICE). Giấy phép cho phần triển khai mới và thông tin giấy phép upstream tại [LICENSE](LICENSE).
+Nguồn tham chiếu và ghi công tại [NOTICE](NOTICE). SDK và trang tài liệu dùng [MIT](LICENSE). Dữ liệu dẫn xuất SEA giữ [Apache-2.0](licenses/Apache-2.0.txt).
