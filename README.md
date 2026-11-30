@@ -85,3 +85,7 @@ Xem [LINGUISTIC-REVIEW.md](LINGUISTIC-REVIEW.md) để sử dụng `inspectLingu
 ## Portable SDK và kiểm định độc lập
 
 [Xem API portable trên sáu SDK](SDK-PARITY.md), [kiểm định ngữ âm độc lập](INDEPENDENT-AUDIT.md) và [trạng thái quyền phân phối](RIGHTS-REVIEW.md). Các cách đọc máy sinh chưa được thẩm định không được đưa vào registry v1.
+
+## 100% phân loại cách đọc / Đặc biệt
+
+[COVERAGE-LTS.md](COVERAGE-LTS.md): đối chứng SEA, Bila-G2P, eSpeak, MFA Hanoi/HCM, ipa-dict ba vùng và UTS metadata. Độ phủ thực nghiệm tách khỏi 100% quản lý mã; không tự sửa thanh hoặc gán cách đọc thiếu căn cứ. Xem [workflow](https://github.com/xulytiengviet/B27-G2P/actions/workflows/full-coverage.yml).

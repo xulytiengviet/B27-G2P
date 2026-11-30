@@ -20,7 +20,7 @@ try {
     ['registry-v1.tsv', 'coverage.json', 'standardization.json'].map(read));
   const inspect = makeLinguisticInspector(registry);
   const labels = {sea_dict: 'Từ điển SEA', sea_rule: 'SEA · suy ra theo vần', vi_N: 'IPA miền Bắc · vi_N',
-    review_tone: 'Chờ duyệt thanh và âm cuối', review_word: 'Chờ xác minh từ và cách đọc'};
+    review_tone: 'Đặc biệt · xung đột thanh và âm cuối', review_word: 'Chưa có cách đọc chính thức · xem báo cáo thực nghiệm'};
   const target = JSON.parse(targets);
   const c = JSON.parse(report);
   const n = v => v.toLocaleString('vi-VN');
