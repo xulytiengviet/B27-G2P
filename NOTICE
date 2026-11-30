@@ -19,3 +19,5 @@ See licenses/ipa-dict-MIT.txt. Upstream credits TasseDeCafe, vPhon and the
 Vietnamese wordlist of Ho Ngoc Duc. The UTS benchmark uses metadata only.
 
 Converter redistribution rights are UNCONFIRMED; see RIGHTS-REVIEW.md. MFA and eSpeak audit outputs are separately labelled experimental evidence, not additions to the approved table.
+
+Local converter packaging is private and UNLICENSED as a package sentinel (no license grant). See rights/converter-rights.json. No public converter release is generated.

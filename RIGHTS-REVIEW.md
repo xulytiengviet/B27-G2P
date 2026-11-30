@@ -7,3 +7,7 @@ Evidence: https://github.com/xulytiengviet/bila-g2p/blob/main/docs/LICENSE-MIT.t
 Status: **UNCONFIRMED**, do not assert MIT/Apache for converter. No new converter copies or source release are authorized by this change. Existing public repository already contains the converter; repository owner must review whether to remove/restrict existing copies pending clearance. The Pages artifact and portable runtime do not require distributing converter source. Generated mapping data may itself require rights review. Do not consider absence from package as full legal clearance.
 
 Required written confirmation from actual rights holder(s) covering copy, modification, redistribution, sublicensing, commercial use, and generated tables, identified source/hash and scope, with third-party attribution. A maintainer declaration is insufficient unless the maintainer actually has those rights. Store the signed/authorized grant and SPDX identifier when verified. No claim of certification or legal advice.
+
+## Local packaging
+
+The user-supplied 73,091-byte file matches the pinned SHA-256, selfTest 23/23. See [CONVERTER-PACKAGING.md](CONVERTER-PACKAGING.md), [machine-readable status](rights/converter-rights.json) and [unsigned grant template](rights/GRANT-TEMPLATE.md). Technical verification is not legal confirmation. No new public converter artifact, CDN or npm publication is authorized.
