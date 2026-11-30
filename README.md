@@ -30,6 +30,19 @@ Bản 0.2.0 có **16.878 cách đọc / 19.440 mã cấu trúc** (86,82%), gồm
 
 Khi xây dựng bảng, công cụ lấy cách đọc mặc định của codec cho từng mã rồi chọn trường tiếng Việt trong từ điển. Với mã thiếu, trình sinh thử ghép âm đầu với vần có cùng mã và thanh, cần ít nhất ba mục từ điển đồng thuận và đạt 80% phiếu. Các âm đầu đặc biệt q và j được loại khỏi bước suy ra. Danh sách kết quả suy ra ở `data/inferred.txt`. Trên 1.702 mã từ điển giữ lại để thử, quy tắc dự đoán 1.550 mã, khớp nguyên chuỗi 1.541 mã. Tập này cùng nguồn SEA, chưa kiểm định phương ngữ. Khi chạy, các SDK chỉ so khớp mã CVNSS4.0 với bảng âm vị. 56 nhóm vần mơ hồ của codec có chính sách chọn tường minh, gồm 5 va chạm ngắn ed/es/od/of/os. Tệp `data/ambiguity.jsonl` ghi từng mã còn nhiều ứng viên sau khi ghép âm đầu, dưới dạng [mã, dạng mặc định, cờ va chạm nghiêm trọng, bảng ứng viên → âm vị nguồn hoặc null]. Có thể dùng tệp này khi xây dựng bộ chọn theo ngữ cảnh. Bản hiện tại dùng cách đọc mặc định cho mọi ngữ cảnh.
 
+## Khả nghịch 100% cho trao đổi mã giữa hai máy
+
+Trên 19.440 mã cấu trúc viết thường, vòng CVNSS4.0 → gói JSON v1 → CVNSS4.0 khôi phục đúng **19.440/19.440**. Trường `cqn` chứa chính tả mặc định; chỉ 153 mã cần thêm `variant`. Bộ nhận dùng chỉ mục ngoại lệ đi kèm và codec đã khóa phiên bản. Ví dụ:
+
+~~~js
+const {pack, unpack} = require('./js/roundtrip.cjs');
+const packet = pack('jia'); // {v: 1, cqn: 'gia', variant: 1}
+unpack(JSON.parse(JSON.stringify(packet))); // 'jia'
+pack('ja'); // {v: 1, cqn: 'gia'}
+~~~
+
+Phạm vi bảo đảm là một mã CVNSS4.0 cấu trúc viết thường. Gói không chứa âm vị, chữ hoa hay chính tả tự do của người nhập. Với Quốc ngữ thuần qua codec gốc, phép thử tương ứng vẫn là 19.222/19.440. Độ phủ âm vị là 16.878/19.440. Hai đầu cần dùng cùng phiên bản giao thức. Thay đổi thứ tự biến thể hoặc cách đọc gói đã phát hành đòi hỏi phiên bản giao thức mới.
+
 ## Tái tạo và kiểm tra
 
 Công cụ sinh bảng cần Python 3 và Node. Tệp tham chiếu anh cung cấp nằm trong `tools/vendor/`. Commit SEA-G2P và SHA-256 của hai nguồn được cố định trong dự án. Tại thư mục gốc:

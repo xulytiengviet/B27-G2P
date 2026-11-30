@@ -1,0 +1,683 @@
+{
+  "gia": [
+    "ja",
+    "jia",
+    "jiaj",
+    "jial",
+    "jiar",
+    "jias",
+    "jiaz"
+  ],
+  "giu": [
+    "jiu",
+    "jiuj",
+    "jiul",
+    "jiur",
+    "jius",
+    "jiuz",
+    "ju"
+  ],
+  "giêm": [
+    "jivy",
+    "jemy"
+  ],
+  "giên": [
+    "jily",
+    "jeny"
+  ],
+  "giêu": [
+    "jiwy",
+    "jeuy"
+  ],
+  "giếm": [
+    "jivb",
+    "jemb"
+  ],
+  "giến": [
+    "jilb",
+    "jenb"
+  ],
+  "giếp": [
+    "jifb",
+    "jepb"
+  ],
+  "giết": [
+    "jidb",
+    "jetb"
+  ],
+  "giếu": [
+    "jiwb",
+    "jeub"
+  ],
+  "giềm": [
+    "jivd",
+    "jemd"
+  ],
+  "giền": [
+    "jild",
+    "jend"
+  ],
+  "giều": [
+    "jiwd",
+    "jeud"
+  ],
+  "giểm": [
+    "jivq",
+    "jemq"
+  ],
+  "giển": [
+    "jilq",
+    "jenq"
+  ],
+  "giểu": [
+    "jiwq",
+    "jeuq"
+  ],
+  "giễm": [
+    "jivg",
+    "jemg"
+  ],
+  "giễn": [
+    "jilg",
+    "jeng"
+  ],
+  "giễu": [
+    "jiwg",
+    "jeug"
+  ],
+  "giệm": [
+    "jivf",
+    "jemf"
+  ],
+  "giện": [
+    "jilf",
+    "jenf"
+  ],
+  "giệp": [
+    "jiff",
+    "jepf"
+  ],
+  "giệt": [
+    "jidf",
+    "jetf"
+  ],
+  "giệu": [
+    "jiwf",
+    "jeuf"
+  ],
+  "qua": [
+    "qa",
+    "qua",
+    "quaj",
+    "qual",
+    "quar",
+    "quas",
+    "quaz"
+  ],
+  "quc": [
+    "quc",
+    "qucr"
+  ],
+  "qui": [
+    "qi",
+    "qui",
+    "quij",
+    "quil",
+    "quir",
+    "quis",
+    "quiz"
+  ],
+  "qum": [
+    "qum",
+    "qumj",
+    "quml",
+    "qumr",
+    "qums",
+    "qumz"
+  ],
+  "qun": [
+    "qun",
+    "qunj",
+    "qunl",
+    "qunr",
+    "quns",
+    "qunz"
+  ],
+  "qung": [
+    "qugj",
+    "qugl",
+    "qugp",
+    "qugr",
+    "qugs",
+    "qugz"
+  ],
+  "qup": [
+    "qup",
+    "qupr"
+  ],
+  "qut": [
+    "qut",
+    "qutr"
+  ],
+  "quy": [
+    "qy",
+    "qyj",
+    "qyl",
+    "qyr",
+    "qys",
+    "qyz"
+  ],
+  "quân": [
+    "qany",
+    "qaly"
+  ],
+  "quâng": [
+    "qagy",
+    "qazy"
+  ],
+  "quât": [
+    "qady"
+  ],
+  "quây": [
+    "qayy",
+    "qajy"
+  ],
+  "quê": [
+    "qey",
+    "quey"
+  ],
+  "quênh": [
+    "qehy",
+    "quehy"
+  ],
+  "quôc": [
+    "qusy"
+  ],
+  "quôi": [
+    "qoiy",
+    "qujy"
+  ],
+  "quôm": [
+    "qomy",
+    "quvy"
+  ],
+  "quôn": [
+    "qony",
+    "quly"
+  ],
+  "quông": [
+    "qogy",
+    "quzy"
+  ],
+  "quôt": [
+    "qudy"
+  ],
+  "quơ": [
+    "qoo",
+    "quoo"
+  ],
+  "quơi": [
+    "qoio",
+    "qojo"
+  ],
+  "quơn": [
+    "qono",
+    "qolo"
+  ],
+  "quơt": [
+    "qodo"
+  ],
+  "quấn": [
+    "qanb",
+    "qalb"
+  ],
+  "quấng": [
+    "qagb",
+    "qazb"
+  ],
+  "quất": [
+    "qatb",
+    "qadb"
+  ],
+  "quấy": [
+    "qayb",
+    "qajb"
+  ],
+  "quần": [
+    "qand",
+    "qald"
+  ],
+  "quầng": [
+    "qagd",
+    "qazd"
+  ],
+  "quầt": [
+    "qadd"
+  ],
+  "quầy": [
+    "qayd",
+    "qajd"
+  ],
+  "quẩn": [
+    "qanq",
+    "qalq"
+  ],
+  "quẩng": [
+    "qagq",
+    "qazq"
+  ],
+  "quẩt": [
+    "qadq"
+  ],
+  "quẩy": [
+    "qayq",
+    "qajq"
+  ],
+  "quẫn": [
+    "qang",
+    "qalg"
+  ],
+  "quẫng": [
+    "qagg",
+    "qazg"
+  ],
+  "quẫt": [
+    "qadg"
+  ],
+  "quẫy": [
+    "qayg",
+    "qajg"
+  ],
+  "quận": [
+    "qanf",
+    "qalf"
+  ],
+  "quậng": [
+    "qagf",
+    "qazf"
+  ],
+  "quật": [
+    "qatf",
+    "qadf"
+  ],
+  "quậy": [
+    "qayf",
+    "qajf"
+  ],
+  "quế": [
+    "qeb",
+    "queb"
+  ],
+  "quếch": [
+    "qekb",
+    "quekb"
+  ],
+  "quếnh": [
+    "qehb",
+    "quehb"
+  ],
+  "quề": [
+    "qed",
+    "qued"
+  ],
+  "quềnh": [
+    "qehd",
+    "quehd"
+  ],
+  "quể": [
+    "qeq",
+    "queq"
+  ],
+  "quểnh": [
+    "qehq",
+    "quehq"
+  ],
+  "quễ": [
+    "qeg",
+    "queg"
+  ],
+  "quễnh": [
+    "qehg",
+    "quehg"
+  ],
+  "quệ": [
+    "qef",
+    "quef"
+  ],
+  "quệch": [
+    "qekf",
+    "quekf"
+  ],
+  "quệnh": [
+    "qehf",
+    "quehf"
+  ],
+  "quốc": [
+    "qocb",
+    "qusb"
+  ],
+  "quối": [
+    "qoib",
+    "qujb"
+  ],
+  "quốm": [
+    "qomb",
+    "quvb"
+  ],
+  "quốn": [
+    "qonb",
+    "qulb"
+  ],
+  "quống": [
+    "qogb",
+    "quzb"
+  ],
+  "quốp": [
+    "qopb",
+    "qufb"
+  ],
+  "quốt": [
+    "qotb",
+    "qudb"
+  ],
+  "quồc": [
+    "qusd"
+  ],
+  "quồi": [
+    "qoid",
+    "qujd"
+  ],
+  "quồm": [
+    "qomd",
+    "quvd"
+  ],
+  "quồn": [
+    "qond",
+    "quld"
+  ],
+  "quồng": [
+    "qogd",
+    "quzd"
+  ],
+  "quồt": [
+    "qudd"
+  ],
+  "quổc": [
+    "qusq"
+  ],
+  "quổi": [
+    "qoiq",
+    "qujq"
+  ],
+  "quổm": [
+    "qomq",
+    "quvq"
+  ],
+  "quổn": [
+    "qonq",
+    "qulq"
+  ],
+  "quổng": [
+    "qogq",
+    "quzq"
+  ],
+  "quổt": [
+    "qudq"
+  ],
+  "quỗc": [
+    "qusg"
+  ],
+  "quỗi": [
+    "qoig",
+    "qujg"
+  ],
+  "quỗm": [
+    "qomg",
+    "quvg"
+  ],
+  "quỗn": [
+    "qong",
+    "qulg"
+  ],
+  "quỗng": [
+    "qogg",
+    "quzg"
+  ],
+  "quỗt": [
+    "qudg"
+  ],
+  "quộc": [
+    "qocf",
+    "qusf"
+  ],
+  "quội": [
+    "qoif",
+    "qujf"
+  ],
+  "quộm": [
+    "qomf",
+    "quvf"
+  ],
+  "quộn": [
+    "qonf",
+    "qulf"
+  ],
+  "quộng": [
+    "qogf",
+    "quzf"
+  ],
+  "quộp": [
+    "qopf",
+    "quff"
+  ],
+  "quột": [
+    "qotf",
+    "qudf"
+  ],
+  "quớ": [
+    "qox",
+    "quox"
+  ],
+  "quới": [
+    "qoix",
+    "qojx"
+  ],
+  "quớn": [
+    "qonx",
+    "qolx"
+  ],
+  "quớt": [
+    "qotx",
+    "qodx"
+  ],
+  "quờ": [
+    "qok",
+    "quok"
+  ],
+  "quời": [
+    "qoik",
+    "qojk"
+  ],
+  "quờn": [
+    "qonk",
+    "qolk"
+  ],
+  "quờt": [
+    "qodk"
+  ],
+  "quở": [
+    "qov",
+    "quov"
+  ],
+  "quởi": [
+    "qoiv",
+    "qojv"
+  ],
+  "quởn": [
+    "qonv",
+    "qolv"
+  ],
+  "quởt": [
+    "qodv"
+  ],
+  "quỡ": [
+    "qow",
+    "quow"
+  ],
+  "quỡi": [
+    "qoiw",
+    "qojw"
+  ],
+  "quỡn": [
+    "qonw",
+    "qolw"
+  ],
+  "quỡt": [
+    "qodw"
+  ],
+  "quợ": [
+    "qoh",
+    "quoh"
+  ],
+  "quợi": [
+    "qoih",
+    "qojh"
+  ],
+  "quợn": [
+    "qonh",
+    "qolh"
+  ],
+  "quợt": [
+    "qoth",
+    "qodh"
+  ],
+  "ym": [
+    "im"
+  ],
+  "yn": [
+    "in"
+  ],
+  "ynh": [
+    "ihp"
+  ],
+  "yu": [
+    "iu"
+  ],
+  "yêc": [
+    "isy"
+  ],
+  "yêp": [
+    "ify"
+  ],
+  "yếc": [
+    "isb"
+  ],
+  "yếp": [
+    "ifb"
+  ],
+  "yềc": [
+    "isd"
+  ],
+  "yềp": [
+    "ifd"
+  ],
+  "yểc": [
+    "isq"
+  ],
+  "yểp": [
+    "ifq"
+  ],
+  "yễc": [
+    "isg"
+  ],
+  "yễp": [
+    "ifg"
+  ],
+  "yệc": [
+    "isf"
+  ],
+  "yệp": [
+    "iff"
+  ],
+  "ýc": [
+    "ic"
+  ],
+  "ých": [
+    "ikj"
+  ],
+  "ým": [
+    "imj"
+  ],
+  "ýn": [
+    "inj"
+  ],
+  "ýnh": [
+    "ihj"
+  ],
+  "ýp": [
+    "ip"
+  ],
+  "ýt": [
+    "it"
+  ],
+  "ýu": [
+    "iuj"
+  ],
+  "ỳm": [
+    "iml"
+  ],
+  "ỳn": [
+    "inl"
+  ],
+  "ỳnh": [
+    "ihl"
+  ],
+  "ỳu": [
+    "iul"
+  ],
+  "ỵch": [
+    "ikr"
+  ],
+  "ỵm": [
+    "imr"
+  ],
+  "ỵn": [
+    "inr"
+  ],
+  "ỵnh": [
+    "ihr"
+  ],
+  "ỵp": [
+    "ipr"
+  ],
+  "ỵt": [
+    "itr"
+  ],
+  "ỵu": [
+    "iur"
+  ],
+  "ỷm": [
+    "imz"
+  ],
+  "ỷn": [
+    "inz"
+  ],
+  "ỷnh": [
+    "ihz"
+  ],
+  "ỷu": [
+    "iuz"
+  ],
+  "ỹm": [
+    "ims"
+  ],
+  "ỹn": [
+    "ins"
+  ],
+  "ỹnh": [
+    "ihs"
+  ],
+  "ỹu": [
+    "ius"
+  ]
+}

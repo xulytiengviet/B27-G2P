@@ -20,7 +20,7 @@ try {
   const rules = new Set(inferred.trimEnd().split('\n'));
   const c = JSON.parse(report);
   const n = v => v.toLocaleString('vi-VN');
-  el('coverage').textContent = `${n(c.dictionary)} mã từ từ điển SEA và ${n(c.inferred)} mã suy ra theo vần trên ${n(c.structural)} tổ hợp. Còn ${n(c.missing)} tổ hợp chưa có cách đọc. Khi giải mã về Quốc ngữ mặc định rồi mã hóa lại, ${n(c.canonical_roundtrip)} mã trở lại đúng giá trị ban đầu.`;
+  el('coverage').textContent = `${n(c.dictionary)} mã từ từ điển SEA và ${n(c.inferred)} mã suy ra theo vần trên ${n(c.structural)} tổ hợp. Còn ${n(c.missing)} tổ hợp chưa có cách đọc. Gói máy–máy v1 khôi phục chính xác ${n(c.wire_roundtrip)}/${n(c.structural)} mã (${(c.wire_roundtrip/c.structural*100).toLocaleString('vi-VN')}%). Chỉ ${n(c.wire_tagged)} mã cần chỉ số biến thể. Với codec gốc và Quốc ngữ mặc định, ${n(c.canonical_roundtrip)} mã trở lại đúng giá trị ban đầu.`;
   function render() {
     const box = el('results');
     box.replaceChildren();

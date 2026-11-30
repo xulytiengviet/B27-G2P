@@ -91,6 +91,17 @@ def main():
                   missing=len(entries)-len(rows), canonical_roundtrip=sum(e[0]==e[-1] for e in entries),
                   held_out=len(held), predicted=len(evaluated),
                   exact=sum(predictions[k]==direct[k] for k in evaluated))
+    # Store only spellings whose default forward codec misses an input key.
+    # Default key first, then ASCII lexical order. This ordering is wire-versioned.
+    groups = defaultdict(list)
+    for code, cqn, _, _, _, _, back in entries:
+        groups[cqn].append((code != back, code))
+    reverse = {cqn: [code for _, code in sorted(group)]
+               for cqn, group in sorted(groups.items()) if any(miss for miss, _ in group)}
+    write("data/reverse-index.json", json.dumps(reverse, ensure_ascii=False, indent=2) + "\n")
+    metrics = subprocess.check_output(["node", ROOT / "tools/check-roundtrip.cjs"],
+                                      input=inventory, encoding="utf-8")
+    report.update(json.loads(metrics))
     write("data/coverage.json", json.dumps(report, indent=2) + "\n")
     write("data/phones.tsv", "".join(f"{k}\t{v}\n" for k, v in rows))
     write("data/ambiguity.jsonl", "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in ambiguities))

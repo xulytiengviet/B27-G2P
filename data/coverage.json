@@ -6,5 +6,7 @@
   "canonical_roundtrip": 19222,
   "held_out": 1702,
   "predicted": 1550,
-  "exact": 1541
+  "exact": 1541,
+  "wire_roundtrip": 19440,
+  "wire_tagged": 153
 }
