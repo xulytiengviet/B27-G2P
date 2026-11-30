@@ -1,0 +1,10 @@
+B27-G2P
+The generated phoneme entries are derived from sea-g2p (pnnbao97),
+https://github.com/pnnbao97/sea-g2p, Apache License 2.0, revision
+b98ca19a1365662d70b06bf4e85dd97256629f65. The compilation selects
+Vietnamese single-token readings and indexes them by CVNSS4.0 code.
+The original SEA-G2P dictionary and runtime are not bundled.
+
+CVNSS4.0 was developed by Trần Tư Bình and Kiều Trường Lâm.
+tools/vendor/converter.cjs is the supplied 5.0.0-audit-safe reference file,
+preserved verbatim for reproduction. It retains its original notices.
