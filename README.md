@@ -73,3 +73,7 @@ Mục tiêu là đạt 19.440/19.440 cho cả vòng về qua Quốc ngữ mặc 
 ## Ngoại lệ dành cho lập trình viên
 
 Dùng `inspect(code)` trong Node hoặc đọc `data/registry-v1.tsv` từ các ngôn ngữ khác để lấy đồng thời trạng thái codec và âm vị. [Ví dụ, cách xử lý từng nhóm và danh sách duyệt ưu tiên](EXCEPTIONS.md).
+
+## Thẩm định ngữ âm (JavaScript)
+
+Xem [LINGUISTIC-REVIEW.md](LINGUISTIC-REVIEW.md) để sử dụng `inspectLinguistics(code)` và `resolvePhone(code, options)` với kiểm tra thanh–âm cuối, hồ sơ ký hiệu và gợi ý thẩm định. API cũ giữ nguyên.
