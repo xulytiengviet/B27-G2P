@@ -2,6 +2,13 @@ MIT License
 
 Copyright (c) 2026 Dai-Long Ngo-Hoàng (Long Ngo)
 
+Scope: all original B27-G2P source code, SDKs, tools, tests and documentation
+for which Long Ngo holds licensing rights. Excluded: tools/vendor/converter.cjs
+(CVNSS4.0 Converter 5.0.0-audit-safe, LicenseRef-LongNgo-Proprietary), its copies
+and derivative converter code; third-party material and derived data governed
+by their respective terms. See NOTICE and LICENSE-SCOPE.md. The MIT grant below
+applies only to the in-scope Software; no third-party material is relicensed.
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

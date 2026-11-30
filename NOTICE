@@ -9,15 +9,15 @@ CVNSS4.0 was developed by Trần Tư Bình and Kiều Trường Lâm.
 tools/vendor/converter.cjs is the supplied 5.0.0-audit-safe reference file,
 preserved verbatim for reproduction. It retains its original notices.
 
-Original SDK and documentation: Long Ngo, MIT (LICENSE).
+All original project source code, SDKs, tools, tests and documentation within Long Ngo's licensing rights: MIT (LICENSE; LICENSE-SCOPE.md).
 The SEA-derived tables retain the Apache-2.0 notice and license
-(licenses/Apache-2.0.txt). The converter retains its original terms.
+(licenses/Apache-2.0.txt). The converter is excluded: LicenseRef-LongNgo-Proprietary, Long Ngo (declared policy, to extent rights held).
 
 data/vi-n-supplement.tsv contains Northern Vietnamese entries selected from
 open-dict-data/ipa-dict, revision 972cd67dd5f96bc5660e28070cde26e3928abcd7.
 See licenses/ipa-dict-MIT.txt. Upstream credits TasseDeCafe, vPhon and the
 Vietnamese wordlist of Ho Ngoc Duc. The UTS benchmark uses metadata only.
 
-Converter redistribution rights are UNCONFIRMED; see RIGHTS-REVIEW.md. MFA and eSpeak audit outputs are separately labelled experimental evidence, not additions to the approved table.
+Converter proprietary policy is declared by Long Ngo; no public redistribution grant and no independent verification of title. See RIGHTS-REVIEW.md. MFA and eSpeak audit outputs are separately labelled experimental evidence, not additions to the approved table.
 
-Local converter packaging is private and UNLICENSED as a package sentinel (no license grant). See rights/converter-rights.json. No public converter release is generated.
+Local converter packaging is private; its proprietary notice is included, with no additional license grant. See rights/converter-rights.json. No public converter release is generated.

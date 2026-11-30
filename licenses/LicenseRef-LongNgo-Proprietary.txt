@@ -1,0 +1,13 @@
+CVNSS4.0 Converter 5.0.0-audit-safe
+Copyright (c) 2026 Long Ngo — All rights reserved (as declared by project maintainer, to the extent of rights held).
+SPDX-License-Identifier: LicenseRef-LongNgo-Proprietary
+
+This notice applies specifically to the 73,091-byte converter source identified by SHA-256
+8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708.
+It is excluded from the B27-G2P MIT license. No additional license to copy, modify,
+redistribute, sublicense, or publish this converter is granted by the project MIT license
+or by this notice. Separate authorization from the relevant rights holder(s) is required,
+except where permitted by applicable law or existing licenses. Existing third-party rights
+and previously valid grants are not revoked or overridden. Original CVNSS4.0 attribution:
+Trần Tư Bình and Kiều Trường Lâm. No independent title or chain-of-rights verification
+has been completed. Do not package for public CDN, npm or releases.
