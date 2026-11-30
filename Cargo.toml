@@ -1,0 +1,7 @@
+[package]
+name = "b27-g2p"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Direct CVNSS4.0 syllable to SEA phoneme lookup"
+license = "Apache-2.0"
