@@ -26,7 +26,7 @@ jobs:
           python3 tests/conformance.py
           mkdir -p site/data
           cp index.html LICENSE NOTICE site/
-          cp -r assets licenses site/
+          cp -r assets licenses cdn site/
           cp data/phones.tsv data/inferred.txt data/coverage.json site/data/
           cp data/standardization.json data/canonical-mismatches.tsv data/vi-n-supplement.tsv data/unresolved.tsv site/data/
           cp data/registry-v1.tsv data/priority-review.tsv site/data/
