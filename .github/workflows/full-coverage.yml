@@ -1,0 +1,51 @@
+name: Full experimental coverage and special registry
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@v4
+        with:
+          repository: xulytiengviet/bila-g2p
+          ref: 1de2886ca46782ec6a5c9f29d0a2a4a6ed5479e6
+          path: build/bila
+      - name: Acquire research sources
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak
+          python -m pip install --only-binary=:all: sea-g2p==0.10.0
+          curl -fL --retry 3 -o build/mfa.dict https://github.com/MontrealCorpusTools/mfa-models/releases/download/dictionary-vietnamese_mfa-v3.0.0/vietnamese_mfa.dict
+          curl -fL --retry 3 -o build/mfa_hanoi.txt https://github.com/MontrealCorpusTools/mfa-models/releases/download/dictionary-vietnamese_hanoi_mfa-v3.0.0/vietnamese_hanoi_mfa.dict
+          curl -fL --retry 3 -o build/mfa_hcm.txt https://github.com/MontrealCorpusTools/mfa-models/releases/download/dictionary-vietnamese_ho_chi_minh_city_mfa-v3.0.0/vietnamese_ho_chi_minh_city_mfa.dict
+          for profile in vi_N vi_C vi_S; do
+            curl -fL --retry 3 -o "build/$profile.txt" "https://raw.githubusercontent.com/open-dict-data/ipa-dict/972cd67dd5f96bc5660e28070cde26e3928abcd7/data/$profile.txt"
+          done
+          curl -fL --retry 3 -o build/uts.jsonl https://huggingface.co/datasets/undertheseanlp/uts2025_vietipa/resolve/049405b810de2c896f71ad378d7d00a1491f5b45/train/metadata.jsonl
+      - name: Run calibrated eSpeak and all-source reconciliation
+        run: |
+          python tools/independent_audit.py --mfa build/mfa.dict
+          python build/bila/middleware/server.py > build/bila-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18765/health; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:18765/health
+          python tools/full_coverage.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-accounting-not-certified
+          path: |
+            build/audit/full-report.json
+            build/audit/coverage-all.tsv
+            build/audit/special.tsv
