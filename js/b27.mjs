@@ -14,3 +14,13 @@ export function inspect(code) {
   inspectRegistry ??= makeInspector(readFileSync(new URL('../data/registry-v1.tsv', import.meta.url), 'utf8'));
   return inspectRegistry(code);
 }
+
+import { makeLinguisticInspector, selectReading } from '../assets/linguistics.mjs';
+let linguisticInspector;
+export function inspectLinguistics(code) {
+  linguisticInspector ??= makeLinguisticInspector(readFileSync(new URL('../data/registry-v1.tsv', import.meta.url), 'utf8'));
+  return linguisticInspector(code);
+}
+export function resolvePhone(code, options) {
+  return selectReading(inspectLinguistics(code), options);
+}

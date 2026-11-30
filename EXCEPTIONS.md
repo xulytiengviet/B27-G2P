@@ -42,3 +42,7 @@ Khi cách đọc trống, cho ứng dụng lựa chọn trả trạng thái chư
 4. Khi phát hành, tính riêng tỷ lệ vòng về, độ phủ SEA, độ phủ hợp nhất và bảo toàn gói. Mỗi tỷ lệ dùng đúng 19.440 mã cấu trúc cho phiên bản này. Registry có trạng thái cho toàn bộ mã; cách đọc được công nhận theo từng hồ sơ.
 
 [Danh sách đối chiếu nguồn và lệnh tái tạo](STANDARDIZATION.md)
+
+## Lớp thẩm định bổ sung
+
+[Quy trình ngữ âm v1](LINGUISTIC-REVIEW.md) mô tả `inspectLinguistics()` và `resolvePhone()` (JavaScript). Các mã cùng họ bỏ dấu thanh chỉ phục vụ người duyệt, không dùng để tự động thay mã hoặc sao chép cách đọc. API cũ và gói v1 không đổi.

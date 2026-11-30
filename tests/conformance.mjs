@@ -31,3 +31,5 @@ assert.deepEqual([inspect('ifd').codec_status, inspect('ifd').reading_status], [
 assert.equal(inspect('iu').codec_status, 'cross');
 assert.equal(inspect('hogo').phone, '/hɤŋ˧˧/');
 assert.equal(inspect('xyzxyz'), null);
+
+await import('./linguistics.mjs');

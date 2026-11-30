@@ -1,4 +1,4 @@
-import { makeInspector } from './registry.mjs';
+import { makeLinguisticInspector } from './linguistics.mjs';
 const el = id => document.getElementById(id);
 const examples = {
   Rust: 'let phone = b27_g2p::phoneme("toiy");',
@@ -18,7 +18,7 @@ async function read(file) {
 try {
   const [registry, report, targets] = await Promise.all(
     ['registry-v1.tsv', 'coverage.json', 'standardization.json'].map(read));
-  const inspect = makeInspector(registry);
+  const inspect = makeLinguisticInspector(registry);
   const labels = {sea_dict: 'Từ điển SEA', sea_rule: 'SEA · suy ra theo vần', vi_N: 'IPA miền Bắc · vi_N',
     review_tone: 'Chờ duyệt thanh và âm cuối', review_word: 'Chờ xác minh từ và cách đọc'};
   const target = JSON.parse(targets);
@@ -41,6 +41,13 @@ try {
         ['i', row ? labels[row.reading_status] : 'Ngoài tập mã']];
       if (row && row.codec_status !== 'exact') {
         fields.push(['small', 'Mã hóa lại → ' + row.reencoded + ' · ' + row.codec_status]);
+      }
+      if (row?.checked_tone_conflict) {
+        fields.push(['small', 'Xung đột thanh–âm cuối: chính tả thông thường cần sắc hoặc nặng. Không tự sửa.']);
+      }
+      if (row && !row.phone && row.review_peers.length) {
+        fields.push(['small', 'Mã cùng họ để thẩm định (không phải thay thế): ' +
+          row.review_peers.map(p => p.code + ' · ' + p.cqn + ' [' + p.reading_status + ']').join('; ')]);
       }
       for (const [tag, value] of fields) {
         const node = document.createElement(tag);
