@@ -1,0 +1,12 @@
+{
+  "target_count": 19440,
+  "structural": 19440,
+  "canonical_exact": 19222,
+  "distinct_default_spellings": 19287,
+  "sea": 16878,
+  "vi_N_extra": 3,
+  "any_profile": 16881,
+  "unresolved": 2559,
+  "uts_samples": 50,
+  "uts_samples_all_syllables_in_sea": 50
+}

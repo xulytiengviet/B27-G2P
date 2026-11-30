@@ -65,3 +65,7 @@ c++ -std=c++17 tests/conformance.cpp b27.o -o verify-native
 Để cập nhật từ điển, sửa phiên bản và digest sau khi xem thay đổi nguồn, chạy trình sinh, duyệt diff bảng âm vị và hồ sơ va chạm, rồi chạy bộ kiểm thử. Các vector cố định trong `tests/golden.tsv` theo dõi các thanh, câu ví dụ và va chạm. CI có ma trận Linux, Windows, macOS và job tái tạo dữ liệu. Kiểm thử đối chiếu SDK xác nhận tính nhất quán phần mềm. Độ chính xác theo phương ngữ và trên bản ghi âm thực tế cần đánh giá bằng bộ ngữ liệu độc lập.
 
 Nguồn tham chiếu và ghi công tại [NOTICE](NOTICE). SDK và trang tài liệu dùng [MIT](LICENSE). Dữ liệu dẫn xuất SEA giữ [Apache-2.0](licenses/Apache-2.0.txt).
+
+## Mục tiêu chuẩn hóa
+
+Mục tiêu là đạt 19.440/19.440 cho cả vòng về qua Quốc ngữ mặc định và độ phủ cách đọc. Trang tra cứu có thêm hồ sơ IPA miền Bắc cho ba mã ngoài bảng SEA. [Phương pháp, phản ví dụ và các nguồn đối chiếu](STANDARDIZATION.md).

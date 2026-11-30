@@ -24,6 +24,7 @@ jobs:
           cp index.html LICENSE NOTICE site/
           cp -r assets licenses site/
           cp data/phones.tsv data/inferred.txt data/coverage.json site/data/
+          cp data/standardization.json data/canonical-mismatches.tsv data/vi-n-supplement.tsv data/unresolved.tsv site/data/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -15,12 +15,18 @@ async function read(file) {
   return response.text();
 }
 try {
-  const [table, inferred, report] = await Promise.all(['phones.tsv', 'inferred.txt', 'coverage.json'].map(read));
+  const [table, inferred, report, supplement, targets] = await Promise.all(['phones.tsv', 'inferred.txt', 'coverage.json', 'vi-n-supplement.tsv', 'standardization.json'].map(read));
   const phones = new Map(table.trimEnd().split('\n').map(row => row.split('\t')));
   const rules = new Set(inferred.trimEnd().split('\n'));
+  const north = new Map(supplement.trimEnd().split('\n').slice(1).map(row => {
+    const [code, , ipa] = row.split('\t');
+    return [code, ipa];
+  }));
+  const target = JSON.parse(targets);
   const c = JSON.parse(report);
   const n = v => v.toLocaleString('vi-VN');
   el('coverage').textContent = `${n(c.dictionary)} mã từ từ điển SEA và ${n(c.inferred)} mã suy ra theo vần trên ${n(c.structural)} tổ hợp. Còn ${n(c.missing)} tổ hợp chưa có cách đọc. Gói máy–máy v1 khôi phục chính xác ${n(c.wire_roundtrip)}/${n(c.structural)} mã (${(c.wire_roundtrip/c.structural*100).toLocaleString('vi-VN')}%). Chỉ ${n(c.wire_tagged)} mã cần chỉ số biến thể. Với codec gốc và Quốc ngữ mặc định, ${n(c.canonical_roundtrip)} mã trở lại đúng giá trị ban đầu.`;
+  el('targets').textContent = `Mục tiêu cho mỗi phép thử là ${n(target.target_count)}/${n(target.target_count)}. Codec gốc khôi phục ${n(target.canonical_exact)} mã. Có ${n(target.any_profile)} mã tra được theo ít nhất một hệ ký hiệu, gồm ${n(target.sea)} mã SEA và ${n(target.vi_N_extra)} mã bổ sung IPA miền Bắc. Còn ${n(target.unresolved)} mã cần xác minh.`;
   function render() {
     const box = el('results');
     box.replaceChildren();
@@ -30,9 +36,9 @@ try {
       const code = /^[a-z]+$/i.test(token) ? token.toLowerCase() : '';
       const card = document.createElement('span');
       card.className = 'token';
-      const phone = phones.get(code);
+      const phone = phones.get(code) ?? north.get(code);
       card.dataset.source = phone ? (rules.has(code) ? 'rule' : 'dictionary') : 'unknown';
-      for (const [tag, value] of [['small', token], ['b', phone || '—'], ['i', phone ? (rules.has(code) ? 'Suy ra theo vần' : 'Từ điển SEA') : 'Chưa có cách đọc']]) {
+      for (const [tag, value] of [['small', token], ['b', phone || '—'], ['i', phone ? (north.has(code) ? 'IPA miền Bắc · vi_N' : rules.has(code) ? 'Suy ra theo vần' : 'Từ điển SEA') : 'Chưa có cách đọc']]) {
         const node = document.createElement(tag);
         node.textContent = value;
         card.append(node);
@@ -43,5 +49,5 @@ try {
   el('codes').oninput = render;
   render();
 } catch {
-  el('results').textContent = el('coverage').textContent = 'Chưa tải được dữ liệu. Hãy tải lại trang.';
+  el('results').textContent = el('targets').textContent = el('coverage').textContent = 'Chưa tải được dữ liệu. Hãy tải lại trang.';
 }

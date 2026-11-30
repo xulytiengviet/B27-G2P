@@ -12,3 +12,8 @@ preserved verbatim for reproduction. It retains its original notices.
 Original SDK and documentation: Long Ngo, MIT (LICENSE).
 The SEA-derived tables retain the Apache-2.0 notice and license
 (licenses/Apache-2.0.txt). The converter retains its original terms.
+
+data/vi-n-supplement.tsv contains Northern Vietnamese entries selected from
+open-dict-data/ipa-dict, revision 972cd67dd5f96bc5660e28070cde26e3928abcd7.
+See licenses/ipa-dict-MIT.txt. Upstream credits TasseDeCafe, vPhon and the
+Vietnamese wordlist of Ho Ngoc Duc. The UTS benchmark uses metadata only.
