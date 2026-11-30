@@ -14,8 +14,17 @@ old=json.loads((A/"report.json").read_text())
 assert old["structural"]==19440
 refs={}
 meta={}
+observed={
+ "mfa_hanoi":"e91bb0f9142b366f7c5e1e9edb4fc676deded625c691656fe2c7bd8ca1326c75",
+ "mfa_hcm":"6a0d3b583129f25633a0dc4d2096bf94725a16187e5174143f5b32f37e043636",
+ "vi_N":"610dfc59d4e7cf3fffeedf0f00cc4dd263a49d6a5eb0c297740be14dbf936a58",
+ "vi_C":"82ec688b680cf7f740c2695224b1e1ea6e2f96c1b3620bddffd5a05a764bcdde",
+ "vi_S":"1e3b4108e1e748c94965fb567cf6e81602f94056387c1bc7052f8b9acb966dc2",
+ "uts":"7b2ccb5474d312a0ed18d0b90f5d9f79ca61a57876ecd6879f33a193e34e1b71"}
+
 for name in ("mfa_hanoi","mfa_hcm","vi_N","vi_C","vi_S"):
     path=B/(name+".txt")
+    if digest(path)!=observed[name]: raise ValueError("reference digest changed: "+name)
     entries={}
     for line in path.read_text(encoding="utf-8-sig").splitlines():
         fields=line.split("\t")
@@ -26,6 +35,7 @@ for name in ("mfa_hanoi","mfa_hcm","vi_N","vi_C","vi_S"):
     refs[name]=entries
     meta[name]={"sha256":digest(path),"entries":len(entries),"matched_codes":sum(r["cqn"] in entries for r in registry)}
 uts=B/"uts.jsonl"
+if digest(uts)!=observed["uts"]: raise ValueError("UTS digest changed")
 samples=[json.loads(l) for l in uts.read_text(encoding="utf-8").splitlines()]
 assert len(samples)==50
 uts_words={nfc(w.lower()) for s in samples for w in s["word"].split()}
@@ -44,9 +54,10 @@ def signature(p):
     # SEA Vietnamese uses stress and tone symbols; no multi-token, language switches or punctuation.
     if not isinstance(p,str) or not p or re.search(r"\s|[<>()]",p) or len(re.findall(r"[ˈˌ]",p))!=1: return None
     m=re.findall(r"[1-7ɜ]",p)
-    return m[0] if len(m)==1 else None
+    return m[0] if len(m)==1 else 'unmarked' if not m and 'ˈ' in p else None
 cal={tone(w):signature(bila[w]) for w in gold[:6]}
 cal_ok=len(set(cal.values()))==6 and None not in cal.values() and all(signature(bila[w])==cal[tone(w)] for w in gold[6:])
+if not cal_ok: raise ValueError("Bila tone calibration failed")
 meta["bila"]={"revision":"1de2886ca46782ec6a5c9f29d0a2a4a6ed5479e6","sea_version":"0.10.0","calibration":{w:bila[w] for w in gold},"tone_gate":cal_ok,"related_to_sea":True}
 es={}
 for r in rows(A/"espeak-candidates.tsv"):
