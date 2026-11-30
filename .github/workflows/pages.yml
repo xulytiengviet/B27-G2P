@@ -25,11 +25,12 @@ jobs:
           node tests/conformance.mjs
           python3 tests/conformance.py
           mkdir -p site/data
-          cp index.html LICENSE NOTICE site/
+          cp index.html LICENSE NOTICE LICENSE-SCOPE.md site/
           cp -r assets licenses cdn site/
           cp data/phones.tsv data/inferred.txt data/coverage.json site/data/
           cp data/standardization.json data/canonical-mismatches.tsv data/vi-n-supplement.tsv data/unresolved.tsv site/data/
           cp data/registry-v1.tsv data/priority-review.tsv site/data/
+          test -z "$(find site -type f \( -name 'converter.cjs' -o -name 'converter.js' \) -print)"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

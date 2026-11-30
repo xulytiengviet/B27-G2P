@@ -2,9 +2,12 @@
   "schema": 1,
   "component": "CVNSS4.0 Converter 5.0.0-audit-safe",
   "sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708",
-  "status": "unconfirmed",
-  "license": "NOASSERTION",
+  "status": "proprietary_declared",
+  "declared_by": "Long Ngo",
+  "declaration_date": "2026-11-30",
+  "license": "LicenseRef-LongNgo-Proprietary",
   "grant": null,
   "review": null,
+  "independent_title_verified": false,
   "public_release": false
 }

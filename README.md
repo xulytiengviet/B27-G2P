@@ -101,3 +101,7 @@ Xem [LINGUISTIC-REVIEW.md](LINGUISTIC-REVIEW.md) để sử dụng `inspectLingu
 ## Converter offline package
 
 [Hướng dẫn đóng gói nội bộ](CONVERTER-PACKAGING.md) · [Tình trạng quyền](rights/converter-rights.json) · [Mẫu xác nhận chưa ký](rights/GRANT-TEMPLATE.md). Không phát hành converter lên CDN/npm trước khi xác minh quyền.
+
+## Giấy phép — phạm vi rõ ràng
+
+**Converter 5.0 Audit-Safe (Long Ngo): độc quyền, LicenseRef-LongNgo-Proprietary. Toàn bộ mã nguồn nguyên bản còn lại: MIT trong phạm vi quyền của tác giả.** Giữ nguyên giấy phép thành phần bên thứ ba; không cấp phép lại dữ liệu ngoài quyền. [Phạm vi](LICENSE-SCOPE.md) · [Thông báo độc quyền](licenses/LicenseRef-LongNgo-Proprietary.txt). CDN không chứa converter. Quyền sở hữu độc lập chưa được kiểm chứng; không cấp quyền phân phối converter công khai.
