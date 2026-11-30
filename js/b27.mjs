@@ -32,3 +32,10 @@ export function encodeDefault(cqn) {
   canonicalEncoder ??= makeCanonicalEncoder(readFileSync(new URL('../data/registry-v1.tsv', import.meta.url), 'utf8'));
   return canonicalEncoder(cqn);
 }
+
+import {makeRecoveryInspector} from '../assets/recovery.mjs';
+let recoveryInspector;
+export function inspectRecovery(code) {
+  recoveryInspector ??= makeRecoveryInspector(readFileSync(new URL('../data/registry-v1.tsv',import.meta.url),'utf8'));
+  return recoveryInspector(code);
+}

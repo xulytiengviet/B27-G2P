@@ -1,0 +1,1 @@
+g2p-hamster==0.2.3 --hash=sha256:c71ca932eede6e79fe58668b2e74963f3a1a501948ef9cbb672d671cd4b86ba6

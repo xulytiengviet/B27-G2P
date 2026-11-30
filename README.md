@@ -89,3 +89,7 @@ Xem [LINGUISTIC-REVIEW.md](LINGUISTIC-REVIEW.md) để sử dụng `inspectLingu
 ## 100% phân loại cách đọc / Đặc biệt
 
 [COVERAGE-LTS.md](COVERAGE-LTS.md): đối chứng SEA, Bila-G2P, eSpeak, MFA Hanoi/HCM, ipa-dict ba vùng và UTS metadata. Độ phủ thực nghiệm tách khỏi 100% quản lý mã; không tự sửa thanh hoặc gán cách đọc thiếu căn cứ. Xem [workflow](https://github.com/xulytiengviet/B27-G2P/actions/workflows/full-coverage.yml).
+
+## Advanced Phonetic Recovery
+
+[ADVANCED-RECOVERY.md](ADVANCED-RECOVERY.md) — Hamster parser, optional simphone ranking, separate exact reading and assisted repair coverage. `inspectRecovery(code)` (JS/Pages) returns alternatives with confirmation required; never substitutes an original code.

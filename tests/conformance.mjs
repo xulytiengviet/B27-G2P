@@ -35,3 +35,5 @@ assert.equal(inspect('xyzxyz'), null);
 await import('./linguistics.mjs');
 
 await import('./lts.mjs');
+
+await import('./recovery.mjs');

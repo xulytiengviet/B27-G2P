@@ -1,4 +1,5 @@
 import { makeLinguisticInspector } from './linguistics.mjs';
+import { makeRecoveryInspector } from './recovery.mjs';
 const el = id => document.getElementById(id);
 const examples = {
   Rust: 'let phone = b27_g2p::phoneme("toiy");',
@@ -19,6 +20,7 @@ try {
   const [registry, report, targets] = await Promise.all(
     ['registry-v1.tsv', 'coverage.json', 'standardization.json'].map(read));
   const inspect = makeLinguisticInspector(registry);
+  const recovery = makeRecoveryInspector(registry);
   const labels = {sea_dict: 'Từ điển SEA', sea_rule: 'SEA · suy ra theo vần', vi_N: 'IPA miền Bắc · vi_N',
     review_tone: 'Đặc biệt · xung đột thanh và âm cuối', review_word: 'Chưa có cách đọc chính thức · xem báo cáo thực nghiệm'};
   const target = JSON.parse(targets);
@@ -49,6 +51,8 @@ try {
         fields.push(['small', 'Mã cùng họ để thẩm định (không phải thay thế): ' +
           row.review_peers.map(p => p.code + ' · ' + p.cqn + ' [' + p.reading_status + ']').join('; ')]);
       }
+      const repair = recovery(code);
+      if (repair?.repair_options.length) fields.push(['small', 'Phương án đổi thanh (cần xác nhận, không phải cách đọc gốc): ' + repair.repair_options.map(p=>p.cqn+' ['+p.code+']').join('; ')]);
       for (const [tag, value] of fields) {
         const node = document.createElement(tag);
         node.textContent = value;
