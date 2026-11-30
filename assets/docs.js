@@ -1,3 +1,4 @@
+import { makeInspector } from './registry.mjs';
 const el = id => document.getElementById(id);
 const examples = {
   Rust: 'let phone = b27_g2p::phoneme("toiy");',
@@ -15,17 +16,15 @@ async function read(file) {
   return response.text();
 }
 try {
-  const [table, inferred, report, supplement, targets] = await Promise.all(['phones.tsv', 'inferred.txt', 'coverage.json', 'vi-n-supplement.tsv', 'standardization.json'].map(read));
-  const phones = new Map(table.trimEnd().split('\n').map(row => row.split('\t')));
-  const rules = new Set(inferred.trimEnd().split('\n'));
-  const north = new Map(supplement.trimEnd().split('\n').slice(1).map(row => {
-    const [code, , ipa] = row.split('\t');
-    return [code, ipa];
-  }));
+  const [registry, report, targets] = await Promise.all(
+    ['registry-v1.tsv', 'coverage.json', 'standardization.json'].map(read));
+  const inspect = makeInspector(registry);
+  const labels = {sea_dict: 'Từ điển SEA', sea_rule: 'SEA · suy ra theo vần', vi_N: 'IPA miền Bắc · vi_N',
+    review_tone: 'Chờ duyệt thanh và âm cuối', review_word: 'Chờ xác minh từ và cách đọc'};
   const target = JSON.parse(targets);
   const c = JSON.parse(report);
   const n = v => v.toLocaleString('vi-VN');
-  el('coverage').textContent = `${n(c.dictionary)} mã từ từ điển SEA và ${n(c.inferred)} mã suy ra theo vần trên ${n(c.structural)} tổ hợp. Còn ${n(c.missing)} tổ hợp chưa có cách đọc. Gói máy–máy v1 khôi phục chính xác ${n(c.wire_roundtrip)}/${n(c.structural)} mã (${(c.wire_roundtrip/c.structural*100).toLocaleString('vi-VN')}%). Chỉ ${n(c.wire_tagged)} mã cần chỉ số biến thể. Với codec gốc và Quốc ngữ mặc định, ${n(c.canonical_roundtrip)} mã trở lại đúng giá trị ban đầu.`;
+  el('coverage').textContent = `${n(c.dictionary)} mã từ từ điển SEA và ${n(c.inferred)} mã suy ra theo vần trên ${n(c.structural)} tổ hợp. Còn ${n(c.missing)} tổ hợp chưa có cách đọc theo hệ SEA. Gói máy–máy v1 khôi phục chính xác ${n(c.wire_roundtrip)}/${n(c.structural)} mã (${(c.wire_roundtrip/c.structural*100).toLocaleString('vi-VN')}%). Chỉ ${n(c.wire_tagged)} mã cần chỉ số biến thể. Với codec gốc và Quốc ngữ mặc định, ${n(c.canonical_roundtrip)} mã trở lại đúng giá trị ban đầu.`;
   el('targets').textContent = `Mục tiêu cho mỗi phép thử là ${n(target.target_count)}/${n(target.target_count)}. Codec gốc khôi phục ${n(target.canonical_exact)} mã. Có ${n(target.any_profile)} mã tra được theo ít nhất một hệ ký hiệu, gồm ${n(target.sea)} mã SEA và ${n(target.vi_N_extra)} mã bổ sung IPA miền Bắc. Còn ${n(target.unresolved)} mã cần xác minh.`;
   function render() {
     const box = el('results');
@@ -36,9 +35,14 @@ try {
       const code = /^[a-z]+$/i.test(token) ? token.toLowerCase() : '';
       const card = document.createElement('span');
       card.className = 'token';
-      const phone = phones.get(code) ?? north.get(code);
-      card.dataset.source = phone ? (rules.has(code) ? 'rule' : 'dictionary') : 'unknown';
-      for (const [tag, value] of [['small', token], ['b', phone || '—'], ['i', phone ? (north.has(code) ? 'IPA miền Bắc · vi_N' : rules.has(code) ? 'Suy ra theo vần' : 'Từ điển SEA') : 'Chưa có cách đọc']]) {
+      const row = inspect(code);
+      card.dataset.source = row?.phone ? (row.reading_status === 'sea_rule' ? 'rule' : 'dictionary') : 'unknown';
+      const fields = [['small', row ? token + ' · ' + row.cqn : token], ['b', row?.phone ?? '—'],
+        ['i', row ? labels[row.reading_status] : 'Ngoài tập mã']];
+      if (row && row.codec_status !== 'exact') {
+        fields.push(['small', 'Mã hóa lại → ' + row.reencoded + ' · ' + row.codec_status]);
+      }
+      for (const [tag, value] of fields) {
         const node = document.createElement(tag);
         node.textContent = value;
         card.append(node);

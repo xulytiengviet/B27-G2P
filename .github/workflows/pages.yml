@@ -25,6 +25,7 @@ jobs:
           cp -r assets licenses site/
           cp data/phones.tsv data/inferred.txt data/coverage.json site/data/
           cp data/standardization.json data/canonical-mismatches.tsv data/vi-n-supplement.tsv data/unresolved.tsv site/data/
+          cp data/registry-v1.tsv data/priority-review.tsv site/data/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

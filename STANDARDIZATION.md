@@ -34,3 +34,5 @@ git diff --exit-code -- data
 ~~~
 
 [Số liệu dạng JSON](data/standardization.json)
+
+Sau bước đối sánh, chạy `python3 tools/registry.py` để đồng bộ bảng trạng thái và danh sách ưu tiên. [Hướng dẫn xử lý ngoại lệ](EXCEPTIONS.md).

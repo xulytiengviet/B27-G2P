@@ -48,4 +48,5 @@ jobs:
           curl --fail --location --retry 3 -o "$RUNNER_TEMP/vi_N.txt" https://raw.githubusercontent.com/open-dict-data/ipa-dict/972cd67dd5f96bc5660e28070cde26e3928abcd7/data/vi_N.txt
           curl --fail --location --retry 3 -o "$RUNNER_TEMP/vietipa.jsonl" https://huggingface.co/datasets/undertheseanlp/uts2025_vietipa/resolve/049405b810de2c896f71ad378d7d00a1491f5b45/train/metadata.jsonl
           python3 tools/standardize.py "$RUNNER_TEMP/vi_N.txt" "$RUNNER_TEMP/vietipa.jsonl"
+          python3 tools/registry.py
           git diff --exit-code -- data

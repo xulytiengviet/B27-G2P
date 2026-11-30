@@ -69,3 +69,7 @@ Nguồn tham chiếu và ghi công tại [NOTICE](NOTICE). SDK và trang tài li
 ## Mục tiêu chuẩn hóa
 
 Mục tiêu là đạt 19.440/19.440 cho cả vòng về qua Quốc ngữ mặc định và độ phủ cách đọc. Trang tra cứu có thêm hồ sơ IPA miền Bắc cho ba mã ngoài bảng SEA. [Phương pháp, phản ví dụ và các nguồn đối chiếu](STANDARDIZATION.md).
+
+## Ngoại lệ dành cho lập trình viên
+
+Dùng `inspect(code)` trong Node hoặc đọc `data/registry-v1.tsv` từ các ngôn ngữ khác để lấy đồng thời trạng thái codec và âm vị. [Ví dụ, cách xử lý từng nhóm và danh sách duyệt ưu tiên](EXCEPTIONS.md).

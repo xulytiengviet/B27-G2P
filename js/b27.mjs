@@ -7,3 +7,10 @@ export function phoneme(code) {
   if (typeof code !== 'string' || code.length > 6 || /[^a-zA-Z]/.test(code)) return null;
   return phones.get(code.toLowerCase()) ?? null;
 }
+
+import { makeInspector } from '../assets/registry.mjs';
+let inspectRegistry;
+export function inspect(code) {
+  inspectRegistry ??= makeInspector(readFileSync(new URL('../data/registry-v1.tsv', import.meta.url), 'utf8'));
+  return inspectRegistry(code);
+}
