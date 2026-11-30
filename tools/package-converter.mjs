@@ -1,0 +1,26 @@
+// Local-only packaging of a user-provisioned reference. No upload or publish.
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+import {resolve,join} from 'node:path';
+const SHA='8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708';
+const [source,out='build/converter-local']=process.argv.slice(2);
+if(!source||process.argv.slice(2).length>2)throw Error('Usage: node tools/package-converter.mjs <trusted-converter.cjs-or-js> [new-output-directory]');
+const bytes=readFileSync(source);
+if(bytes.length!==73091||createHash('sha256').update(bytes).digest('hex')!==SHA)throw Error('Unexpected converter bytes');
+if(existsSync(out))throw Error('Output directory already exists; choose a new directory');
+mkdirSync(out,{recursive:true});
+const file=resolve(out,'converter.cjs');
+writeFileSync(file,bytes,{flag:'wx'});
+const c=createRequire(import.meta.url)(file);
+const test=c.selfTest(), audit=c.audit();
+if(c.VERSION!=='5.0.0-audit-safe'||!test.ok||test.tests!==23||audit.silentReverseOverwrite!==0||audit.explicitCanonicalPolicies!==56||audit.criticalCollisionGroups!==5)throw Error('Converter self-test failure; discard output');
+const example=c.fromCqn('Tôi yêu tiếng Việt');
+if(example.cvss!=='Toiy iwy tizb Vidf'||c.fromCvss(example.cvss).cqn!==example.cqn)throw Error('Roundtrip example failed');
+const pkg={name:'cvnss4-converter-local',version:'5.0.0-audit-safe',private:true,license:'UNLICENSED',type:'commonjs',main:'./converter.cjs',exports:{require:'./converter.cjs',import:'./index.mjs'},files:['converter.cjs','index.mjs','README.md','audit.json','SHA256SUMS.txt'],engines:{node:'>=18'}};
+writeFileSync(join(out,'package.json'),JSON.stringify(pkg,null,2)+'\n');
+writeFileSync(join(out,'index.mjs'),"import converter from './converter.cjs';\nexport default converter;\nexport const {VERSION, SOURCE_VERSION, RULESET, convert, fromCqn, fromCvn, fromCvss, candidatesForWord, inspectWord, audit, selfTest}=converter;\n");
+writeFileSync(join(out,'audit.json'),JSON.stringify({sha256:SHA,size:bytes.length,test,audit,example,redistribution:'UNCONFIRMED',publicRelease:false},null,2)+'\n');
+writeFileSync(join(out,'SHA256SUMS.txt'),SHA+'  converter.cjs\n');
+writeFileSync(join(out,'README.md'),'# CVNSS4.0 converter — local research package\n\nOriginal bytes preserved; no redistribution license asserted. Use only within your existing authorization. Do not publish to npm/CDN or share before rights review. UNLICENSED is a package sentinel, not a grant. Original CVNSS4.0: Kiều Trường Lâm and Trần Tư Bình. See B27-G2P RIGHTS-REVIEW.md.\\n\nNode: require("./converter.cjs") or import from "./index.mjs". Browser: use converter.cjs as a classic script from an authorized local copy; window.CVNSSConverter. Serve with JavaScript MIME type or rename byte-identically to converter.js. No remote calls required by wrapper.\n'.replace('\\n','\n'));
+console.log(JSON.stringify({output:resolve(out),sha256:SHA,tests:test.tests,private:true,redistribution:'UNCONFIRMED'}));

@@ -30,6 +30,7 @@ jobs:
       - run: go test ./...
       - run: python tests/conformance.py
       - run: node tests/conformance.mjs
+      - run: node tests/converter-package.mjs
       - run: |
           gcc -std=c11 -Wall -Wextra -Werror -c c/b27.c -o b27.o
           g++ -std=c++17 -Wall -Wextra -Werror tests/conformance.cpp b27.o -o verify-native

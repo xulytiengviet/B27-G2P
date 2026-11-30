@@ -1,0 +1,6 @@
+# Converter package — local only
+Run `node tools/package-converter.mjs path/to/authorized-converter.js build/converter-local` (output must not exist). Input must be the trusted 73,091-byte Audit-Safe file with pinned SHA-256. The output contains original CommonJS/UMD bytes, an ESM wrapper, private npm metadata, audit and hash. No network, no npm publish, no public CDN copy. For offline use inside existing authorization. The public repository already contains the reference; review existing copies separately. Do not treat the package as a license.
+
+Node usage: `import converter from './build/converter-local/index.mjs'`. Browser local: serve the authorized original file byte-identically as converter.js with JS MIME type; classic script exposes CVNSSConverter. Convert CQN to CVNSS then use B27 CDN separately; maintain ambiguity metadata, not guaranteed inverse. Do not mix codec version with CDN version.
+
+Rights status: NOASSERTION / UNCONFIRMED. [Evidence](RIGHTS-REVIEW.md), [grant template](rights/GRANT-TEMPLATE.md), [machine-readable status](rights/converter-rights.json). Public packaging deliberately unavailable. Actual grant and independent review required before creating a new public distribution version. No automation may infer legal clearance from CI success. The local wrapper is original project code; it does not relicense converter.
