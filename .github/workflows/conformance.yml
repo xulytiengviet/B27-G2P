@@ -23,6 +23,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: node tools/portable.mjs
+      - run: node tests/portable.mjs
+      - run: python tests/portable.py
       - run: cargo test --locked --offline
       - run: go test ./...
       - run: python tests/conformance.py
@@ -32,6 +35,9 @@ jobs:
           g++ -std=c++17 -Wall -Wextra -Werror tests/conformance.cpp b27.o -o verify-native
           ./verify-native data/phones.tsv
           ./verify-native tests/golden.tsv
+          gcc -std=c11 -Wall -Wextra -Werror -c c/portable.c -o portable.o
+          g++ -std=c++17 -Wall -Wextra -Werror tests/portable.cpp portable.o -o verify-portable
+          ./verify-portable
   reproduce:
     runs-on: ubuntu-latest
     steps:
