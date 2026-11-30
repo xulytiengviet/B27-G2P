@@ -93,3 +93,7 @@ Xem [LINGUISTIC-REVIEW.md](LINGUISTIC-REVIEW.md) để sử dụng `inspectLingu
 ## Advanced Phonetic Recovery
 
 [ADVANCED-RECOVERY.md](ADVANCED-RECOVERY.md) — Hamster parser, optional simphone ranking, separate exact reading and assisted repair coverage. `inspectRecovery(code)` (JS/Pages) returns alternatives with confirmation required; never substitutes an original code.
+
+## Browser CDN và hướng dẫn ứng dụng
+
+[CDN v1.0.0](cdn/v1.0.0/README.md) · [Cách dùng](https://xulytiengviet.github.io/B27-G2P/#cach-dung) · [Ứng dụng](https://xulytiengviet.github.io/B27-G2P/#ung-dung) · [Ưu/nhược điểm](https://xulytiengviet.github.io/B27-G2P/#uu-nhuoc). ESM code-only, kiểm tra SHA-256 registry hiện có, không nhúng converter hoặc cách đọc thực nghiệm mới. `node tests/cdn.mjs` kiểm định tương thích toàn bộ mã.

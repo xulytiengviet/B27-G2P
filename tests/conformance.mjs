@@ -37,3 +37,5 @@ await import('./linguistics.mjs');
 await import('./lts.mjs');
 
 await import('./recovery.mjs');
+
+await import('./cdn.mjs');

@@ -66,3 +66,11 @@ try {
 } catch {
   el('results').textContent = el('targets').textContent = el('coverage').textContent = 'Chưa tải được dữ liệu. Hãy tải lại trang.';
 }
+
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click',async()=>{
+    const status=el('copy-status');
+    try {await navigator.clipboard.writeText(el(button.dataset.copy).textContent);status.textContent='Đã sao chép.';}
+    catch {status.textContent='Không thể sao chép tự động; hãy chọn và sao chép văn bản.';}
+  });
+}
