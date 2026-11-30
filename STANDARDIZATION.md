@@ -36,3 +36,7 @@ git diff --exit-code -- data
 [Số liệu dạng JSON](data/standardization.json)
 
 Sau bước đối sánh, chạy `python3 tools/registry.py` để đồng bộ bảng trạng thái và danh sách ưu tiên. [Hướng dẫn xử lý ngoại lệ](EXCEPTIONS.md).
+
+## Tra ngược theo registry (LTS)
+
+`encodeDefault(cqn)` chọn một mã đại diện cho mỗi 19.287 chữ mặc định và trả toàn bộ mã cùng chữ. Đây là API tra cứu riêng, không sửa codec gốc. Xem [LTS.md](LTS.md) và `tests/lts.mjs`.

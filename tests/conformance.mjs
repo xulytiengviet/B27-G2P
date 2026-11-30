@@ -33,3 +33,5 @@ assert.equal(inspect('hogo').phone, '/hɤŋ˧˧/');
 assert.equal(inspect('xyzxyz'), null);
 
 await import('./linguistics.mjs');
+
+await import('./lts.mjs');

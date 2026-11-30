@@ -77,3 +77,7 @@ Dùng `inspect(code)` trong Node hoặc đọc `data/registry-v1.tsv` từ các 
 ## Thẩm định ngữ âm (JavaScript)
 
 Xem [LINGUISTIC-REVIEW.md](LINGUISTIC-REVIEW.md) để sử dụng `inspectLinguistics(code)` và `resolvePhone(code, options)` với kiểm tra thanh–âm cuối, hồ sơ ký hiệu và gợi ý thẩm định. API cũ giữ nguyên.
+
+## Hợp đồng tương thích dài hạn
+
+[LTS.md](LTS.md) quy định khóa nguồn, điều kiện nghiệm thu và API `encodeDefault(cqn)` tra ngược theo registry. Không thay thế codec gốc; dùng `pack/unpack` để bảo toàn mọi mã. Kiểm định kỹ thuật không đồng nghĩa với chứng nhận ngữ âm.

@@ -24,3 +24,11 @@ export function inspectLinguistics(code) {
 export function resolvePhone(code, options) {
   return selectReading(inspectLinguistics(code), options);
 }
+
+import { makeCanonicalEncoder } from '../assets/canonical.mjs';
+let canonicalEncoder;
+// Accepts one default spelling; exact NFC lookup, never silently changes case or tone.
+export function encodeDefault(cqn) {
+  canonicalEncoder ??= makeCanonicalEncoder(readFileSync(new URL('../data/registry-v1.tsv', import.meta.url), 'utf8'));
+  return canonicalEncoder(cqn);
+}
